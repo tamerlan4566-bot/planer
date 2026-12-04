@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Простой планировщик домашних заданий и учёбы.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Учёба — планировщик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Главная"><span class="brand-mark">У</span><span>учёба<span class="brand-dot">.</span></span></a>
+      <div class="today" id="today"></div>
+      <button class="install-button" id="install-button" type="button" hidden>Установить</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">ТВОЙ СПОКОЙНЫЙ ПЛАН</p><h1>Маленькими шагами<br>к большим целям.</h1><p class="subheading">Запиши дела — и освободи голову для важного.</p></div>
+      <div class="progress-card"><div class="progress-top"><span>Прогресс на сегодня</span><span id="progress-label">0%</span></div><div class="progress-track"><div id="progress-bar"></div></div><p id="progress-caption">Начни с одного задания</p></div>
+    </section>
+
+    <section class="stats" aria-label="Сводка"><article><span class="stat-icon lilac">◷</span><div><strong id="count-today">0</strong><span>на сегодня</span></div></article><article><span class="stat-icon peach">✓</span><div><strong id="count-done">0</strong><span>выполнено</span></div></article><article><span class="stat-icon mint">✦</span><div><strong id="count-week">0</strong><span>на этой неделе</span></div></article></section>
+
+    <section class="workspace">
+      <div class="tasks-panel">
+        <div class="section-heading"><div><p class="eyebrow">ТВОИ ДЕЛА</p><h2>Задания</h2></div><label class="filter-wrap"><span class="sr-only">Показать задания</span><select id="filter"><option value="all">Все задания</option><option value="active">Активные</option><option value="done">Выполненные</option></select></label></div>
+        <div class="task-list" id="task-list"></div>
+        <div class="empty-state" id="empty-state"><div class="empty-icon">✎</div><h3>Пока здесь пусто</h3><p>Добавь первое задание — и план на день готов.</p></div>
+      </div>
+
+      <aside class="add-panel">
+        <div class="form-heading"><span class="form-icon">＋</span><div><p class="eyebrow">НОВАЯ ЗАДАЧА</p><h2>Что нужно сделать?</h2></div></div>
+        <form id="task-form">
+          <label for="task-title">Название задания</label><input id="task-title" name="title" maxlength="100" placeholder="Например, повторить дроби" required>
+          <div class="form-row"><div><label for="task-subject">Предмет</label><select id="task-subject" name="subject"><option>Математика</option><option>Русский язык</option><option>Литература</option><option>Английский</option><option>История</option><option>Биология</option><option>Физика</option><option>Химия</option><option>Другое</option></select></div><div><label for="task-date">Срок</label><input id="task-date" name="date" type="date" required></div></div>
+          <label for="task-note">Заметка <span class="optional">необязательно</span></label><textarea id="task-note" name="note" rows="3" maxlength="240" placeholder="Страница, номер упражнения…"></textarea>
+          <button class="add-button" type="submit">Добавить задание <span>↗</span></button>
+        </form>
+        <p class="privacy-note"><span>▣</span> Данные сохраняются только в этом браузере.</p>
+      </aside>
+    </section>
+    <footer>Один шаг за раз — у тебя получится <span>✦</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
